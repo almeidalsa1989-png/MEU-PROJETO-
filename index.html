@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AH Advocacia - Agendamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-purple-100 p-4">
+    <div class="max-w-sm mx-auto bg-white p-6 rounded-xl shadow-lg border-2 border-purple-300">
+        
+        <div class="bg-purple-500 p-4 rounded-lg mb-6 text-center font-black shadow-md border-b-4 border-yellow-600">
+            <h1 style="background: linear-gradient(to bottom, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+                       -webkit-background-clip: text;
+                       -webkit-text-fill-color: transparent;
+                       filter: drop-shadow(0px 0px 1px rgba(255,255,255,0.5));
+                       font-size: 1.1rem;">
+                AH ADVOCACIA E CONSULTORIA JURÍDICA
+            </h1>
+            Dra. Aline Honória</h1>
+        </div>
+        
+        <h2 class="text-lg font-semibold mb-4 text-purple-800">Gerenciar Audiência</h2>
+        
+        <input type="text" id="titulo" placeholder="Nome da audiência" class="w-full p-3 mb-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+        
+        <input type="text" id="processo" placeholder="Número do processo" class="w-full p-3 mb-3 border-2 border-purple-200 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+        
+        <input type="datetime-local" id="datahora" class="w-full p-3 mb-5 border-2 border-purple-200 rounded-lg outline-none focus:ring-2 focus:ring-purple-500">
+        
+        <div class="grid grid-cols-3 gap-2">
+            <button onclick="enviarParaKodular('salvar')" class="bg-purple-300 text-black py-2 rounded-lg font-black border border-purple-400">Salvar</button>
+            <button onclick="enviarParaKodular('editar')" class="bg-purple-300 text-black py-2 rounded-lg font-black border border-purple-400">Editar</button>
+            <button onclick="enviarParaKodular('apagar')" class="bg-purple-300 text-black py-2 rounded-lg font-black border border-purple-400">Apagar</button>
+        </div>
+    </div>
+
+    <script>
+        function enviarParaKodular(acao) {
+            const titulo = document.getElementById('titulo').value;
+            const processo = document.getElementById('processo').value;
+            const datahora = document.getElementById('datahora').value;
+
+            if (titulo && processo && datahora) {
+                const dados = {
+                    acao: acao,
+                    titulo: titulo,
+                    processo: processo,
+                    data: datahora
+                };
+                
+                if (window.AppInventor) {
+                    window.AppInventor.setWebViewString(JSON.stringify(dados));
+                } else {
+                    alert("Dados enviados!\nAção: " + acao + "\nProcesso: " + processo);
+                }
+            } else {
+                alert("Por favor, preencha todos os campos.");
+            }
+        }
+    </script>
+</body>
+</html>
